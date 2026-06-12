@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coupe du Monde 2026 — Pronostics & Paris</title>
+<style>
+:root{
+  --teal:#19c3b1; --teal-d:#0e9e8f;
+  --blue:#2a6df4; --blue-d:#1b50c7;
+  --magenta:#ff2d78; --magenta-d:#d8195f;
+  --purple:#7b3ff2;
+  --yellow:#ffd23f; --orange:#ff7a1a;
+  --lime:#39d98a;
+  --ink:#13233a; --muted:#6a7a90;
+  --bg:#eef6fb; --card:#ffffff; --line:#e3edf5;
+  --win:#39d98a; --lose:#ff5a6e; --pend:#9fb0c4;
+  --shadow:0 6px 22px rgba(20,50,90,.10);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  color:var(--ink);background:
+   radial-gradient(1200px 500px at 10% -10%, rgba(123,63,242,.10), transparent),
+   radial-gradient(1200px 500px at 100% 0%, rgba(255,45,120,.10), transparent),
+   var(--bg);min-height:100vh}
+header.app{
+  background:linear-gradient(100deg,var(--magenta),var(--purple) 35%,var(--blue) 65%,var(--teal));
+  color:#fff;padding:22px 20px 16px;box-shadow:var(--shadow)}
+header.app h1{margin:0;font-size:24px;letter-spacing:.3px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header.app .sub{opacity:.92;font-size:13px;margin-top:4px}
+.ball{font-size:26px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;padding:14px 20px 0;max-width:1200px;margin:0 auto}
+.tab{border:none;cursor:pointer;padding:11px 16px;border-radius:999px;font-weight:700;font-size:14px;
+  background:#fff;color:var(--muted);box-shadow:var(--shadow);transition:.15s;display:flex;align-items:center;gap:7px}
+.tab:hover{transform:translateY(-1px)}
+.tab.active{color:#fff;background:linear-gradient(100deg,var(--blue),var(--teal))}
+.wrap{max-width:1200px;margin:0 auto;padding:18px 20px 60px}
+.page{display:none;animation:fade .25s}
+.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+h2.section{font-size:20px;margin:6px 0 4px}
+p.hint{color:var(--muted);font-size:13px;margin:0 0 16px;line-height:1.5}
+.grid{display:grid;gap:16px}
+.groups{grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+.card{background:var(--card);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;border:1px solid var(--line)}
+.card .ghead{padding:12px 14px;color:#fff;font-weight:800;display:flex;justify-content:space-between;align-items:center;font-size:15px}
+.glabel{font-size:12px;opacity:.85;font-weight:600}
+.team-row{display:flex;align-items:center;gap:10px;padding:9px 12px;border-top:1px solid var(--line)}
+.pos{width:24px;height:24px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:#fff;flex:0 0 auto}
+.pos.p1{background:var(--lime)} .pos.p2{background:var(--blue)} .pos.p3{background:var(--orange)} .pos.p4{background:var(--pend)}
+.flag{font-size:20px;flex:0 0 auto}
+.tname{flex:1;font-weight:600;font-size:14px}
+.qual{font-size:10px;font-weight:800;padding:2px 6px;border-radius:6px;color:#fff}
+.q1{background:var(--lime)} .q2{background:var(--blue)} .q3{background:var(--orange)}
+.arrows{display:flex;flex-direction:column;gap:2px}
+.arrows button{border:none;background:#eef3f9;color:var(--muted);cursor:pointer;border-radius:6px;width:24px;height:16px;line-height:1;font-size:10px;padding:0}
+.arrows button:hover{background:var(--blue);color:#fff}
+.arrows button:disabled{opacity:.3;cursor:default}
+.panel{background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:16px;border:1px solid var(--line);margin-bottom:18px}
+.panel h3{margin:0 0 6px;font-size:16px}
+.thirds-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-top:12px}
+.tcheck{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;cursor:pointer;font-size:13px;font-weight:600;background:#fbfdff}
+.tcheck input{width:16px;height:16px;accent-color:var(--blue)}
+.tcheck.on{border-color:var(--blue);background:#eef4ff}
+.counter{font-weight:800;padding:4px 10px;border-radius:999px;background:#eef3f9;color:var(--muted);font-size:13px}
+.counter.ok{background:var(--lime);color:#fff}
+.btn{border:none;cursor:pointer;border-radius:10px;padding:9px 14px;font-weight:700;font-size:13px;color:#fff;background:var(--blue)}
+.btn.alt{background:#eef3f9;color:var(--muted)}
+.btn.mag{background:var(--magenta)}
+.btn:hover{filter:brightness(1.05)}
+.rounds{display:flex;gap:18px;overflow-x:auto;padding:6px 2px 16px}
+.round{flex:0 0 auto;width:230px;display:flex;flex-direction:column;gap:14px}
+.round h4{margin:0;text-align:center;font-size:13px;color:#fff;padding:7px;border-radius:10px;background:linear-gradient(100deg,var(--purple),var(--blue))}
+.ko-match{background:var(--card);border-radius:12px;box-shadow:var(--shadow);border:1px solid var(--line);overflow:hidden}
+.ko-no{font-size:10px;color:var(--muted);padding:4px 10px 0;font-weight:700}
+.ko-team{display:flex;align-items:center;gap:8px;padding:9px 10px;cursor:pointer;border-top:1px solid var(--line);font-size:13px;font-weight:600}
+.ko-team:first-of-type{border-top:none}
+.ko-team:hover{background:#f3f8ff}
+.ko-team.win{background:linear-gradient(90deg,rgba(57,217,138,.18),transparent);color:var(--ink)}
+.ko-team.win .flag+span{font-weight:800}
+.ko-team .chk{margin-left:auto;font-weight:900;color:var(--lime);opacity:0}
+.ko-team.win .chk{opacity:1}
+.ko-team.tbd{color:var(--muted);cursor:default;font-style:italic;font-weight:500}
+.final-card{border:2px solid var(--yellow)}
+table.summary{width:100%;border-collapse:collapse;font-size:13px}
+table.summary th,table.summary td{padding:9px 8px;text-align:left;border-bottom:1px solid var(--line)}
+table.summary th{font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+.pill{font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;color:#fff;display:inline-block}
+.pill.win{background:var(--win)} .pill.lose{background:var(--lose)} .pill.pend{background:var(--pend)}
+.gain.pos{color:var(--teal-d);font-weight:800} .gain.neg{color:var(--lose);font-weight:800}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.stat{background:var(--card);border-radius:14px;box-shadow:var(--shadow);padding:14px;border:1px solid var(--line)}
+.stat .v{font-size:24px;font-weight:900}
+.stat .l{font-size:12px;color:var(--muted);font-weight:600}
+.bet-card{background:var(--card);border-radius:14px;box-shadow:var(--shadow);border:1px solid var(--line);padding:12px 14px;margin-bottom:10px}
+.bet-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:700;font-size:14px}
+.tag{font-size:10px;font-weight:800;padding:2px 7px;border-radius:6px;background:#eef3f9;color:var(--muted)}
+.tag.ko{background:#efe9ff;color:var(--purple)}
+.bet-body{display:none;margin-top:10px;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.bet-card.open .bet-body{display:flex}
+.field{display:flex;flex-direction:column;gap:3px}
+.field label{font-size:11px;color:var(--muted);font-weight:700}
+.field select,.field input{padding:8px;border:1px solid var(--line);border-radius:8px;font-size:13px;background:#fbfdff;min-width:120px}
+.types{display:flex;gap:6px}
+.types button{border:1px solid var(--line);background:#fbfdff;color:var(--muted);border-radius:8px;padding:6px 10px;font-size:12px;font-weight:700;cursor:pointer}
+.types button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.search{flex:1;min-width:180px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;font-size:13px}
+.subhead{font-size:14px;font-weight:800;color:var(--purple);margin:18px 0 8px}
+.note{background:#fff7e0;border:1px solid #ffe39a;color:#7a5a00;padding:10px 12px;border-radius:10px;font-size:13px;margin-bottom:14px}
+.mini{font-size:11px;color:var(--muted)}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:5px}
+@media(max-width:560px){.bet-body{flex-direction:column;align-items:stretch}.field select,.field input{min-width:0;width:100%}}
+</style>
+</head>
+<body>
+<header class="app">
+  <h1><span class="ball">⚽</span> Coupe du Monde 2026 <span style="font-size:13px;font-weight:600;opacity:.9">Canada · Mexique · USA</span></h1>
+  <div class="sub">Tirage réel du 5 décembre 2025 · 48 équipes · 12 groupes · format officiel FIFA</div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button class="tab active" data-p="poules">🏟️ Phase de groupes</button>
+  <button class="tab" data-p="finales">🏆 Phases finales</button>
+  <button class="tab" data-p="paris">🎯 Mes paris</button>
+  <button class="tab" data-p="bilan">📊 Bilan & gains</button>
+</nav>
+
+<div class="wrap">
+
+  <!-- ============ POULES ============ -->
+  <section class="page active" id="poules">
+    <h2 class="section">Classe les équipes de chaque groupe</h2>
+    <p class="hint">Utilise les flèches ▲▼ pour ranger chaque équipe de la 1ʳᵉ à la 4ᵉ place. Le 1er et le 2e de chaque groupe sont qualifiés, ainsi que les 8 meilleurs 3ᵉ que tu choisis ci-dessous. Tes choix alimentent automatiquement les phases finales.</p>
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+        <div><h3>Les 8 meilleurs troisièmes qualifiés</h3><div class="mini">Coche exactement 8 des 12 troisièmes. Ils sont placés dans le tableau final selon la grille officielle FIFA (Annexe C, 495 combinaisons).</div></div>
+        <span class="counter" id="thirdCounter">0/8</span>
+      </div>
+      <div class="thirds-grid" id="thirdsGrid"></div>
+    </div>
+    <div style="margin:0 0 14px"><button class="btn alt" onclick="resetRanking()">↺ Réinitialiser le classement (par tête de série)</button></div>
+    <div class="grid groups" id="groupsGrid"></div>
+  </section>
+
+  <!-- ============ FINALES ============ -->
+  <section class="page" id="finales">
+    <h2 class="section">Tableau des phases finales</h2>
+    <p class="hint">Clique sur une équipe pour la désigner vainqueure du match : elle avance automatiquement au tour suivant. Le tableau est construit avec les vrais croisements officiels (16ᵉ → finale).</p>
+    <div id="koNote"></div>
+    <div class="rounds" id="rounds"></div>
+  </section>
+
+  <!-- ============ PARIS ============ -->
+  <section class="page" id="paris">
+    <h2 class="section">Mes paris sportifs</h2>
+    <p class="hint">Pour chaque match, choisis ton type de pari : <b>Vainqueur</b>, <b>Buteur</b>, ou <b>les deux</b>. Saisis ta sélection, la <b>cote</b> et ta <b>mise</b>. Le résultat (gagné/perdu) se règle sur la page Bilan.</p>
+    <div class="toolbar">
+      <input class="search" id="betSearch" placeholder="🔎 Rechercher une équipe ou un match…" oninput="renderBetting()">
+      <label class="tag" style="display:flex;align-items:center;gap:6px;cursor:pointer;padding:8px 10px"><input type="checkbox" id="onlyMine" onchange="renderBetting()"> Seulement mes paris</label>
+    </div>
+    <div id="betList"></div>
+  </section>
+
+  <!-- ============ BILAN ============ -->
+  <section class="page" id="bilan">
+    <h2 class="section">Résumé de mes paris & bilan</h2>
+    <p class="hint">Marque chaque pari comme <b>gagné</b> ou <b>perdu</b>. Le bilan calcule automatiquement tes gains et tes pertes (profit = mise × cote − mise).</p>
+    <div class="stats" id="statsGrid"></div>
+    <div class="panel" style="padding:0;overflow-x:auto">
+      <table class="summary" id="summaryTable"></table>
+    </div>
+  </section>
+
+</div>
+
+<script>
+const ANNEXC_COLS=['A','B','D','E','G','I','K','L'];
+const ANNEXC={"EFGHIJKL":"EJIFHGLK","DFGHIJKL":"HGIDJFLK","DEGHIJKL":"EJIDHGLK","DEFHIJKL":"EJIDHFLK","DEFGIJKL":"EGIDJFLK","DEFGHJKL":"EGJDHFLK","DEFGHIKL":"EGIDHFLK","DEFGHIJL":"EGJDHFLI","DEFGHIJK":"EGJDHFIK","CFGHIJKL":"HGICJFLK","CEGHIJKL":"EJICHGLK","CEFHIJKL":"EJICHFLK","CEFGIJKL":"EGICJFLK","CEFGHJKL":"EGJCHFLK","CEFGHIKL":"EGICHFLK","CEFGHIJL":"EGJCHFLI","CEFGHIJK":"EGJCHFIK","CDGHIJKL":"HGICJDLK","CDFHIJKL":"CJIDHFLK","CDFGIJKL":"CGIDJFLK","CDFGHJKL":"CGJDHFLK","CDFGHIKL":"CGIDHFLK","CDFGHIJL":"CGJDHFLI","CDFGHIJK":"CGJDHFIK","CDEHIJKL":"EJICHDLK","CDEGIJKL":"EGICJDLK","CDEGHJKL":"EGJCHDLK","CDEGHIKL":"EGICHDLK","CDEGHIJL":"EGJCHDLI","CDEGHIJK":"EGJCHDIK","CDEFIJKL":"CJEDIFLK","CDEFHJKL":"CJEDHFLK","CDEFHIKL":"CEIDHFLK","CDEFHIJL":"CJEDHFLI","CDEFHIJK":"CJEDHFIK","CDEFGJKL":"CGEDJFLK","CDEFGIKL":"CGEDIFLK","CDEFGIJL":"CGEDJFLI","CDEFGIJK":"CGEDJFIK","CDEFGHKL":"CGEDHFLK","CDEFGHJL":"CGJDHFLE","CDEFGHJK":"CGJDHFEK","CDEFGHIL":"CGEDHFLI","CDEFGHIK":"CGEDHFIK","CDEFGHIJ":"CGJDHFEI","BFGHIJKL":"HJBFIGLK","BEGHIJKL":"EJIBHGLK","BEFHIJKL":"EJBFIHLK","BEFGIJKL":"EJBFIGLK","BEFGHJKL":"EJBFHGLK","BEFGHIKL":"EGBFIHLK","BEFGHIJL":"EJBFHGLI","BEFGHIJK":"EJBFHGIK","BDGHIJKL":"HJBDIGLK","BDFHIJKL":"HJBDIFLK","BDFGIJKL":"IGBDJFLK","BDFGHJKL":"HGBDJFLK","BDFGHIKL":"HGBDIFLK","BDFGHIJL":"HGBDJFLI","BDFGHIJK":"HGBDJFIK","BDEHIJKL":"EJBDIHLK","BDEGIJKL":"EJBDIGLK","BDEGHJKL":"EJBDHGLK","BDEGHIKL":"EGBDIHLK","BDEGHIJL":"EJBDHGLI","BDEGHIJK":"EJBDHGIK","BDEFIJKL":"EJBDIFLK","BDEFHJKL":"EJBDHFLK","BDEFHIKL":"EIBDHFLK","BDEFHIJL":"EJBDHFLI","BDEFHIJK":"EJBDHFIK","BDEFGJKL":"EGBDJFLK","BDEFGIKL":"EGBDIFLK","BDEFGIJL":"EGBDJFLI","BDEFGIJK":"EGBDJFIK","BDEFGHKL":"EGBDHFLK","BDEFGHJL":"HGBDJFLE","BDEFGHJK":"HGBDJFEK","BDEFGHIL":"EGBDHFLI","BDEFGHIK":"EGBDHFIK","BDEFGHIJ":"HGBDJFEI","BCGHIJKL":"HJBCIGLK","BCFHIJKL":"HJBCIFLK","BCFGIJKL":"IGBCJFLK","BCFGHJKL":"HGBCJFLK","BCFGHIKL":"HGBCIFLK","BCFGHIJL":"HGBCJFLI","BCFGHIJK":"HGBCJFIK","BCEHIJKL":"EJBCIHLK","BCEGIJKL":"EJBCIGLK","BCEGHJKL":"EJBCHGLK","BCEGHIKL":"EGBCIHLK","BCEGHIJL":"EJBCHGLI","BCEGHIJK":"EJBCHGIK","BCEFIJKL":"EJBCIFLK","BCEFHJKL":"EJBCHFLK","BCEFHIKL":"EIBCHFLK","BCEFHIJL":"EJBCHFLI","BCEFHIJK":"EJBCHFIK","BCEFGJKL":"EGBCJFLK","BCEFGIKL":"EGBCIFLK","BCEFGIJL":"EGBCJFLI","BCEFGIJK":"EGBCJFIK","BCEFGHKL":"EGBCHFLK","BCEFGHJL":"HGBCJFLE","BCEFGHJK":"HGBCJFEK","BCEFGHIL":"EGBCHFLI","BCEFGHIK":"EGBCHFIK","BCEFGHIJ":"HGBCJFEI","BCDHIJKL":"HJBCIDLK","BCDGIJKL":"IGBCJDLK","BCDGHJKL":"HGBCJDLK","BCDGHIKL":"HGBCIDLK","BCDGHIJL":"HGBCJDLI","BCDGHIJK":"HGBCJDIK","BCDFIJKL":"CJBDIFLK","BCDFHJKL":"CJBDHFLK","BCDFHIKL":"CIBDHFLK","BCDFHIJL":"CJBDHFLI","BCDFHIJK":"CJBDHFIK","BCDFGJKL":"CGBDJFLK","BCDFGIKL":"CGBDIFLK","BCDFGIJL":"CGBDJFLI","BCDFGIJK":"CGBDJFIK","BCDFGHKL":"CGBDHFLK","BCDFGHJL":"CGBDHFLJ","BCDFGHJK":"HGBCJFDK","BCDFGHIL":"CGBDHFLI","BCDFGHIK":"CGBDHFIK","BCDFGHIJ":"HGBCJFDI","BCDEIJKL":"EJBCIDLK","BCDEHJKL":"EJBCHDLK","BCDEHIKL":"EIBCHDLK","BCDEHIJL":"EJBCHDLI","BCDEHIJK":"EJBCHDIK","BCDEGJKL":"EGBCJDLK","BCDEGIKL":"EGBCIDLK","BCDEGIJL":"EGBCJDLI","BCDEGIJK":"EGBCJDIK","BCDEGHKL":"EGBCHDLK","BCDEGHJL":"HGBCJDLE","BCDEGHJK":"HGBCJDEK","BCDEGHIL":"EGBCHDLI","BCDEGHIK":"EGBCHDIK","BCDEGHIJ":"HGBCJDEI","BCDEFJKL":"CJBDEFLK","BCDEFIKL":"CEBDIFLK","BCDEFIJL":"CJBDEFLI","BCDEFIJK":"CJBDEFIK","BCDEFHKL":"CEBDHFLK","BCDEFHJL":"CJBDHFLE","BCDEFHJK":"CJBDHFEK","BCDEFHIL":"CEBDHFLI","BCDEFHIK":"CEBDHFIK","BCDEFHIJ":"CJBDHFEI","BCDEFGKL":"CGBDEFLK","BCDEFGJL":"CGBDJFLE","BCDEFGJK":"CGBDJFEK","BCDEFGIL":"CGBDEFLI","BCDEFGIK":"CGBDEFIK","BCDEFGIJ":"CGBDJFEI","BCDEFGHL":"CGBDHFLE","BCDEFGHK":"CGBDHFEK","BCDEFGHJ":"HGBCJFDE","BCDEFGHI":"CGBDHFEI","AFGHIJKL":"HJIFAGLK","AEGHIJKL":"EJIAHGLK","AEFHIJKL":"EJIFAHLK","AEFGIJKL":"EJIFAGLK","AEFGHJKL":"EGJFAHLK","AEFGHIKL":"EGIFAHLK","AEFGHIJL":"EGJFAHLI","AEFGHIJK":"EGJFAHIK","ADGHIJKL":"HJIDAGLK","ADFHIJKL":"HJIDAFLK","ADFGIJKL":"IGJDAFLK","ADFGHJKL":"HGJDAFLK","ADFGHIKL":"HGIDAFLK","ADFGHIJL":"HGJDAFLI","ADFGHIJK":"HGJDAFIK","ADEHIJKL":"EJIDAHLK","ADEGIJKL":"EJIDAGLK","ADEGHJKL":"EGJDAHLK","ADEGHIKL":"EGIDAHLK","ADEGHIJL":"EGJDAHLI","ADEGHIJK":"EGJDAHIK","ADEFIJKL":"EJIDAFLK","ADEFHJKL":"HJEDAFLK","ADEFHIKL":"HEIDAFLK","ADEFHIJL":"HJEDAFLI","ADEFHIJK":"HJEDAFIK","ADEFGJKL":"EGJDAFLK","ADEFGIKL":"EGIDAFLK","ADEFGIJL":"EGJDAFLI","ADEFGIJK":"EGJDAFIK","ADEFGHKL":"HGEDAFLK","ADEFGHJL":"HGJDAFLE","ADEFGHJK":"HGJDAFEK","ADEFGHIL":"HGEDAFLI","ADEFGHIK":"HGEDAFIK","ADEFGHIJ":"HGJDAFEI","ACGHIJKL":"HJICAGLK","ACFHIJKL":"HJICAFLK","ACFGIJKL":"IGJCAFLK","ACFGHJKL":"HGJCAFLK","ACFGHIKL":"HGICAFLK","ACFGHIJL":"HGJCAFLI","ACFGHIJK":"HGJCAFIK","ACEHIJKL":"EJICAHLK","ACEGIJKL":"EJICAGLK","ACEGHJKL":"EGJCAHLK","ACEGHIKL":"EGICAHLK","ACEGHIJL":"EGJCAHLI","ACEGHIJK":"EGJCAHIK","ACEFIJKL":"EJICAFLK","ACEFHJKL":"HJECAFLK","ACEFHIKL":"HEICAFLK","ACEFHIJL":"HJECAFLI","ACEFHIJK":"HJECAFIK","ACEFGJKL":"EGJCAFLK","ACEFGIKL":"EGICAFLK","ACEFGIJL":"EGJCAFLI","ACEFGIJK":"EGJCAFIK","ACEFGHKL":"HGECAFLK","ACEFGHJL":"HGJCAFLE","ACEFGHJK":"HGJCAFEK","ACEFGHIL":"HGECAFLI","ACEFGHIK":"HGECAFIK","ACEFGHIJ":"HGJCAFEI","ACDHIJKL":"HJICADLK","ACDGIJKL":"IGJCADLK","ACDGHJKL":"HGJCADLK","ACDGHIKL":"HGICADLK","ACDGHIJL":"HGJCADLI","ACDGHIJK":"HGJCADIK","ACDFIJKL":"CJIDAFLK","ACDFHJKL":"HJFCADLK","ACDFHIKL":"HFICADLK","ACDFHIJL":"HJFCADLI","ACDFHIJK":"HJFCADIK","ACDFGJKL":"CGJDAFLK","ACDFGIKL":"CGIDAFLK","ACDFGIJL":"CGJDAFLI","ACDFGIJK":"CGJDAFIK","ACDFGHKL":"HGFCADLK","ACDFGHJL":"CGJDAFLH","ACDFGHJK":"HGJCAFDK","ACDFGHIL":"HGFCADLI","ACDFGHIK":"HGFCADIK","ACDFGHIJ":"HGJCAFDI","ACDEIJKL":"EJICADLK","ACDEHJKL":"HJECADLK","ACDEHIKL":"HEICADLK","ACDEHIJL":"HJECADLI","ACDEHIJK":"HJECADIK","ACDEGJKL":"EGJCADLK","ACDEGIKL":"EGICADLK","ACDEGIJL":"EGJCADLI","ACDEGIJK":"EGJCADIK","ACDEGHKL":"HGECADLK","ACDEGHJL":"HGJCADLE","ACDEGHJK":"HGJCADEK","ACDEGHIL":"HGECADLI","ACDEGHIK":"HGECADIK","ACDEGHIJ":"HGJCADEI","ACDEFJKL":"CJEDAFLK","ACDEFIKL":"CEIDAFLK","ACDEFIJL":"CJEDAFLI","ACDEFIJK":"CJEDAFIK","ACDEFHKL":"HEFCADLK","ACDEFHJL":"HJFCADLE","ACDEFHJK":"HJECAFDK","ACDEFHIL":"HEFCADLI","ACDEFHIK":"HEFCADIK","ACDEFHIJ":"HJECAFDI","ACDEFGKL":"CGEDAFLK","ACDEFGJL":"CGJDAFLE","ACDEFGJK":"CGJDAFEK","ACDEFGIL":"CGEDAFLI","ACDEFGIK":"CGEDAFIK","ACDEFGIJ":"CGJDAFEI","ACDEFGHL":"HGFCADLE","ACDEFGHK":"HGECAFDK","ACDEFGHJ":"HGJCAFDE","ACDEFGHI":"HGECAFDI","ABGHIJKL":"HJBAIGLK","ABFHIJKL":"HJBAIFLK","ABFGIJKL":"IJBFAGLK","ABFGHJKL":"HJBFAGLK","ABFGHIKL":"HGBAIFLK","ABFGHIJL":"HJBFAGLI","ABFGHIJK":"HJBFAGIK","ABEHIJKL":"EJBAIHLK","ABEGIJKL":"EJBAIGLK","ABEGHJKL":"EJBAHGLK","ABEGHIKL":"EGBAIHLK","ABEGHIJL":"EJBAHGLI","ABEGHIJK":"EJBAHGIK","ABEFIJKL":"EJBAIFLK","ABEFHJKL":"EJBFAHLK","ABEFHIKL":"EIBFAHLK","ABEFHIJL":"EJBFAHLI","ABEFHIJK":"EJBFAHIK","ABEFGJKL":"EJBFAGLK","ABEFGIKL":"EGBAIFLK","ABEFGIJL":"EJBFAGLI","ABEFGIJK":"EJBFAGIK","ABEFGHKL":"EGBFAHLK","ABEFGHJL":"HJBFAGLE","ABEFGHJK":"HJBFAGEK","ABEFGHIL":"EGBFAHLI","ABEFGHIK":"EGBFAHIK","ABEFGHIJ":"HJBFAGEI","ABDHIJKL":"IJBDAHLK","ABDGIJKL":"IJBDAGLK","ABDGHJKL":"HJBDAGLK","ABDGHIKL":"IGBDAHLK","ABDGHIJL":"HJBDAGLI","ABDGHIJK":"HJBDAGIK","ABDFIJKL":"IJBDAFLK","ABDFHJKL":"HJBDAFLK","ABDFHIKL":"HIBDAFLK","ABDFHIJL":"HJBDAFLI","ABDFHIJK":"HJBDAFIK","ABDFGJKL":"FJBDAGLK","ABDFGIKL":"IGBDAFLK","ABDFGIJL":"FJBDAGLI","ABDFGIJK":"FJBDAGIK","ABDFGHKL":"HGBDAFLK","ABDFGHJL":"HGBDAFLJ","ABDFGHJK":"HGBDAFJK","ABDFGHIL":"HGBDAFLI","ABDFGHIK":"HGBDAFIK","ABDFGHIJ":"HGBDAFIJ","ABDEIJKL":"EJBAIDLK","ABDEHJKL":"EJBDAHLK","ABDEHIKL":"EIBDAHLK","ABDEHIJL":"EJBDAHLI","ABDEHIJK":"EJBDAHIK","ABDEGJKL":"EJBDAGLK","ABDEGIKL":"EGBAIDLK","ABDEGIJL":"EJBDAGLI","ABDEGIJK":"EJBDAGIK","ABDEGHKL":"EGBDAHLK","ABDEGHJL":"HJBDAGLE","ABDEGHJK":"HJBDAGEK","ABDEGHIL":"EGBDAHLI","ABDEGHIK":"EGBDAHIK","ABDEGHIJ":"HJBDAGEI","ABDEFJKL":"EJBDAFLK","ABDEFIKL":"EIBDAFLK","ABDEFIJL":"EJBDAFLI","ABDEFIJK":"EJBDAFIK","ABDEFHKL":"HEBDAFLK","ABDEFHJL":"HJBDAFLE","ABDEFHJK":"HJBDAFEK","ABDEFHIL":"HEBDAFLI","ABDEFHIK":"HEBDAFIK","ABDEFHIJ":"HJBDAFEI","ABDEFGKL":"EGBDAFLK","ABDEFGJL":"EGBDAFLJ","ABDEFGJK":"EGBDAFJK","ABDEFGIL":"EGBDAFLI","ABDEFGIK":"EGBDAFIK","ABDEFGIJ":"EGBDAFIJ","ABDEFGHL":"HGBDAFLE","ABDEFGHK":"HGBDAFEK","ABDEFGHJ":"HGBDAFEJ","ABDEFGHI":"HGBDAFEI","ABCHIJKL":"IJBCAHLK","ABCGIJKL":"IJBCAGLK","ABCGHJKL":"HJBCAGLK","ABCGHIKL":"IGBCAHLK","ABCGHIJL":"HJBCAGLI","ABCGHIJK":"HJBCAGIK","ABCFIJKL":"IJBCAFLK","ABCFHJKL":"HJBCAFLK","ABCFHIKL":"HIBCAFLK","ABCFHIJL":"HJBCAFLI","ABCFHIJK":"HJBCAFIK","ABCFGJKL":"CJBFAGLK","ABCFGIKL":"IGBCAFLK","ABCFGIJL":"CJBFAGLI","ABCFGIJK":"CJBFAGIK","ABCFGHKL":"HGBCAFLK","ABCFGHJL":"HGBCAFLJ","ABCFGHJK":"HGBCAFJK","ABCFGHIL":"HGBCAFLI","ABCFGHIK":"HGBCAFIK","ABCFGHIJ":"HGBCAFIJ","ABCEIJKL":"EJBAICLK","ABCEHJKL":"EJBCAHLK","ABCEHIKL":"EIBCAHLK","ABCEHIJL":"EJBCAHLI","ABCEHIJK":"EJBCAHIK","ABCEGJKL":"EJBCAGLK","ABCEGIKL":"EGBAICLK","ABCEGIJL":"EJBCAGLI","ABCEGIJK":"EJBCAGIK","ABCEGHKL":"EGBCAHLK","ABCEGHJL":"HJBCAGLE","ABCEGHJK":"HJBCAGEK","ABCEGHIL":"EGBCAHLI","ABCEGHIK":"EGBCAHIK","ABCEGHIJ":"HJBCAGEI","ABCEFJKL":"EJBCAFLK","ABCEFIKL":"EIBCAFLK","ABCEFIJL":"EJBCAFLI","ABCEFIJK":"EJBCAFIK","ABCEFHKL":"HEBCAFLK","ABCEFHJL":"HJBCAFLE","ABCEFHJK":"HJBCAFEK","ABCEFHIL":"HEBCAFLI","ABCEFHIK":"HEBCAFIK","ABCEFHIJ":"HJBCAFEI","ABCEFGKL":"EGBCAFLK","ABCEFGJL":"EGBCAFLJ","ABCEFGJK":"EGBCAFJK","ABCEFGIL":"EGBCAFLI","ABCEFGIK":"EGBCAFIK","ABCEFGIJ":"EGBCAFIJ","ABCEFGHL":"HGBCAFLE","ABCEFGHK":"HGBCAFEK","ABCEFGHJ":"HGBCAFEJ","ABCEFGHI":"HGBCAFEI","ABCDIJKL":"IJBCADLK","ABCDHJKL":"HJBCADLK","ABCDHIKL":"HIBCADLK","ABCDHIJL":"HJBCADLI","ABCDHIJK":"HJBCADIK","ABCDGJKL":"CJBDAGLK","ABCDGIKL":"IGBCADLK","ABCDGIJL":"CJBDAGLI","ABCDGIJK":"CJBDAGIK","ABCDGHKL":"HGBCADLK","ABCDGHJL":"HGBCADLJ","ABCDGHJK":"HGBCADJK","ABCDGHIL":"HGBCADLI","ABCDGHIK":"HGBCADIK","ABCDGHIJ":"HGBCADIJ","ABCDFJKL":"CJBDAFLK","ABCDFIKL":"CIBDAFLK","ABCDFIJL":"CJBDAFLI","ABCDFIJK":"CJBDAFIK","ABCDFHKL":"HFBCADLK","ABCDFHJL":"CJBDAFLH","ABCDFHJK":"HJBCAFDK","ABCDFHIL":"HFBCADLI","ABCDFHIK":"HFBCADIK","ABCDFHIJ":"HJBCAFDI","ABCDFGKL":"CGBDAFLK","ABCDFGJL":"CGBDAFLJ","ABCDFGJK":"CGBDAFJK","ABCDFGIL":"CGBDAFLI","ABCDFGIK":"CGBDAFIK","ABCDFGIJ":"CGBDAFIJ","ABCDFGHL":"CGBDAFLH","ABCDFGHK":"HGBCAFDK","ABCDFGHJ":"HGBCAFDJ","ABCDFGHI":"HGBCAFDI","ABCDEJKL":"EJBCADLK","ABCDEIKL":"EIBCADLK","ABCDEIJL":"EJBCADLI","ABCDEIJK":"EJBCADIK","ABCDEHKL":"HEBCADLK","ABCDEHJL":"HJBCADLE","ABCDEHJK":"HJBCADEK","ABCDEHIL":"HEBCADLI","ABCDEHIK":"HEBCADIK","ABCDEHIJ":"HJBCADEI","ABCDEGKL":"EGBCADLK","ABCDEGJL":"EGBCADLJ","ABCDEGJK":"EGBCADJK","ABCDEGIL":"EGBCADLI","ABCDEGIK":"EGBCADIK","ABCDEGIJ":"EGBCADIJ","ABCDEGHL":"HGBCADLE","ABCDEGHK":"HGBCADEK","ABCDEGHJ":"HGBCADEJ","ABCDEGHI":"HGBCADEI","ABCDEFKL":"CEBDAFLK","ABCDEFJL":"CJBDAFLE","ABCDEFJK":"CJBDAFEK","ABCDEFIL":"CEBDAFLI","ABCDEFIK":"CEBDAFIK","ABCDEFIJ":"CJBDAFEI","ABCDEFHL":"HFBCADLE","ABCDEFHK":"HEBCAFDK","ABCDEFHJ":"HJBCAFDE","ABCDEFHI":"HEBCAFDI","ABCDEFGL":"CGBDAFLE","ABCDEFGK":"CGBDAFEK","ABCDEFGJ":"CGBDAFEJ","ABCDEFGI":"CGBDAFEI","ABCDEFGH":"HGBCAFDE"};
+
+const TEAMS={
+ A:[{n:"Mexique",f:"🇲🇽"},{n:"Afrique du Sud",f:"🇿🇦"},{n:"Corée du Sud",f:"🇰🇷"},{n:"Tchéquie",f:"🇨🇿"}],
+ B:[{n:"Canada",f:"🇨🇦"},{n:"Bosnie-Herzégovine",f:"🇧🇦"},{n:"Qatar",f:"🇶🇦"},{n:"Suisse",f:"🇨🇭"}],
+ C:[{n:"Brésil",f:"🇧🇷"},{n:"Maroc",f:"🇲🇦"},{n:"Haïti",f:"🇭🇹"},{n:"Écosse",f:"🏴󠁧󠁢󠁳󠁣󠁴󠁿"}],
+ D:[{n:"États-Unis",f:"🇺🇸"},{n:"Paraguay",f:"🇵🇾"},{n:"Australie",f:"🇦🇺"},{n:"Turquie",f:"🇹🇷"}],
+ E:[{n:"Allemagne",f:"🇩🇪"},{n:"Curaçao",f:"🇨🇼"},{n:"Côte d'Ivoire",f:"🇨🇮"},{n:"Équateur",f:"🇪🇨"}],
+ F:[{n:"Pays-Bas",f:"🇳🇱"},{n:"Japon",f:"🇯🇵"},{n:"Suède",f:"🇸🇪"},{n:"Tunisie",f:"🇹🇳"}],
+ G:[{n:"Belgique",f:"🇧🇪"},{n:"Égypte",f:"🇪🇬"},{n:"Iran",f:"🇮🇷"},{n:"Nouvelle-Zélande",f:"🇳🇿"}],
+ H:[{n:"Espagne",f:"🇪🇸"},{n:"Cap-Vert",f:"🇨🇻"},{n:"Arabie saoudite",f:"🇸🇦"},{n:"Uruguay",f:"🇺🇾"}],
+ I:[{n:"France",f:"🇫🇷"},{n:"Sénégal",f:"🇸🇳"},{n:"Irak",f:"🇮🇶"},{n:"Norvège",f:"🇳🇴"}],
+ J:[{n:"Argentine",f:"🇦🇷"},{n:"Algérie",f:"🇩🇿"},{n:"Autriche",f:"🇦🇹"},{n:"Jordanie",f:"🇯🇴"}],
+ K:[{n:"Portugal",f:"🇵🇹"},{n:"RD Congo",f:"🇨🇩"},{n:"Ouzbékistan",f:"🇺🇿"},{n:"Colombie",f:"🇨🇴"}],
+ L:[{n:"Angleterre",f:"🏴󠁧󠁢󠁥󠁮󠁧󠁿"},{n:"Croatie",f:"🇭🇷"},{n:"Ghana",f:"🇬🇭"},{n:"Panama",f:"🇵🇦"}]
+};
+const GORDER=["A","B","C","D","E","F","G","H","I","J","K","L"];
+const GCOLORS={A:"#19c3b1",B:"#2a6df4",C:"#ff2d78",D:"#7b3ff2",E:"#ff7a1a",F:"#0e9e8f",G:"#1b50c7",H:"#d8195f",I:"#5a2bd6",J:"#e58a00",K:"#13b59c",L:"#3556e0"};
+
+// Knockout structure (official): h/a slots. w=winner group, ru=runner-up group, t3=third assigned to that group's winner, W=winner of match no, L=loser of match no
+const KO=[
+ {no:73,r:"32",h:{ru:"A"},a:{ru:"B"}},
+ {no:74,r:"32",h:{w:"E"},a:{t3:"E"}},
+ {no:75,r:"32",h:{w:"F"},a:{ru:"C"}},
+ {no:76,r:"32",h:{w:"C"},a:{ru:"F"}},
+ {no:77,r:"32",h:{w:"I"},a:{t3:"I"}},
+ {no:78,r:"32",h:{ru:"E"},a:{ru:"I"}},
+ {no:79,r:"32",h:{w:"A"},a:{t3:"A"}},
+ {no:80,r:"32",h:{w:"L"},a:{t3:"L"}},
+ {no:81,r:"32",h:{w:"D"},a:{t3:"D"}},
+ {no:82,r:"32",h:{w:"G"},a:{t3:"G"}},
+ {no:83,r:"32",h:{ru:"K"},a:{ru:"L"}},
+ {no:84,r:"32",h:{w:"H"},a:{ru:"J"}},
+ {no:85,r:"32",h:{w:"B"},a:{t3:"B"}},
+ {no:86,r:"32",h:{w:"J"},a:{ru:"H"}},
+ {no:87,r:"32",h:{w:"K"},a:{t3:"K"}},
+ {no:88,r:"32",h:{ru:"D"},a:{ru:"G"}},
+ {no:89,r:"16",h:{W:74},a:{W:77}},
+ {no:90,r:"16",h:{W:73},a:{W:75}},
+ {no:91,r:"16",h:{W:76},a:{W:78}},
+ {no:92,r:"16",h:{W:79},a:{W:80}},
+ {no:93,r:"16",h:{W:83},a:{W:84}},
+ {no:94,r:"16",h:{W:81},a:{W:82}},
+ {no:95,r:"16",h:{W:86},a:{W:88}},
+ {no:96,r:"16",h:{W:85},a:{W:87}},
+ {no:97,r:"QF",h:{W:89},a:{W:90}},
+ {no:98,r:"QF",h:{W:93},a:{W:94}},
+ {no:99,r:"QF",h:{W:91},a:{W:92}},
+ {no:100,r:"QF",h:{W:95},a:{W:96}},
+ {no:101,r:"SF",h:{W:97},a:{W:98}},
+ {no:102,r:"SF",h:{W:99},a:{W:100}},
+ {no:103,r:"3P",h:{L:101},a:{L:102}},
+ {no:104,r:"F",h:{W:101},a:{W:102}}
+];
+const ROUND_LABELS={"32":"16ᵉ de finale","16":"8ᵉ de finale","QF":"Quarts de finale","SF":"Demi-finales","3P":"Match 3ᵉ place","F":"Finale"};
+const KOMAP={}; KO.forEach(m=>KOMAP[m.no]=m);
+const GROUP_PAIRS=[[0,1],[2,3],[0,2],[1,3],[0,3],[1,2]];
+
+// ---------- state ----------
+let state={ranking:{},thirds:[],ko:{},bets:{}};
+GORDER.forEach(g=>state.ranking[g]=[0,1,2,3]);
+const LSKEY="wc2026_state_v1";
+function save(){try{localStorage.setItem(LSKEY,JSON.stringify(state))}catch(e){}}
+function load(){try{const s=localStorage.getItem(LSKEY);if(s){const o=JSON.parse(s);
+  state.ranking=o.ranking||state.ranking;state.thirds=o.thirds||[];state.ko=o.ko||{};state.bets=o.bets||{};
+  GORDER.forEach(g=>{if(!state.ranking[g]||state.ranking[g].length!==4)state.ranking[g]=[0,1,2,3]});}}catch(e){}}
+
+// ---------- helpers ----------
+function teamAt(g,rankIdx){return TEAMS[g][state.ranking[g][rankIdx]];}
+function winner(g){return teamAt(g,0);} function runner(g){return teamAt(g,1);} function third(g){return teamAt(g,2);}
+function thirdForWinnerMap(){
+  if(state.thirds.length!==8)return null;
+  const key=[...state.thirds].sort().join("");
+  const assign=ANNEXC[key]; if(!assign)return null;
+  const map={}; ANNEXC_COLS.forEach((c,i)=>map[c]=assign[i]); return map;
+}
+function slotTeam(slot,t3map){
+  if(slot.w)return winner(slot.w);
+  if(slot.ru)return runner(slot.ru);
+  if(slot.t3){if(!t3map)return null;return third(t3map[slot.t3]);}
+  if(slot.W)return koWinner(slot.W,t3map);
+  if(slot.L)return koLoser(slot.L,t3map);
+  return null;
+}
+function koWinner(no,t3map){const m=KOMAP[no];const p=state.ko[no];if(!p)return null;return p==="h"?slotTeam(m.h,t3map):slotTeam(m.a,t3map);}
+function koLoser(no,t3map){const m=KOMAP[no];const p=state.ko[no];if(!p)return null;return p==="h"?slotTeam(m.a,t3map):slotTeam(m.h,t3map);}
+function slotLabel(slot,t3map){
+  const t=slotTeam(slot,t3map);
+  if(t)return t.f+" "+t.n;
+  if(slot.w)return "1er Gr. "+slot.w;
+  if(slot.ru)return "2e Gr. "+slot.ru;
+  if(slot.t3)return t3map?("3e Gr. "+t3map[slot.t3]):"3e (à définir)";
+  if(slot.W)return "Vainqueur M"+slot.W;
+  if(slot.L)return "Perdant M"+slot.L;
+  return "—";
+}
+
+// ---------- tabs ----------
+document.getElementById("tabs").addEventListener("click",e=>{
+  const b=e.target.closest(".tab"); if(!b)return;
+  document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  b.classList.add("active"); document.getElementById(b.dataset.p).classList.add("active");
+  if(b.dataset.p==="finales")renderKnockout();
+  if(b.dataset.p==="paris")renderBetting();
+  if(b.dataset.p==="bilan")renderSummary();
+});
+
+// ---------- GROUP PAGE ----------
+function renderGroups(){
+  const grid=document.getElementById("groupsGrid"); grid.innerHTML="";
+  GORDER.forEach(g=>{
+    const c=document.createElement("div"); c.className="card";
+    let h='<div class="ghead" style="background:linear-gradient(100deg,'+GCOLORS[g]+','+shade(GCOLORS[g])+')"><span>Groupe '+g+'</span><span class="glabel">classe 1 → 4</span></div>';
+    state.ranking[g].forEach((teamIdx,pos)=>{
+      const t=TEAMS[g][teamIdx];
+      let q=""; if(pos===0)q='<span class="qual q1">QUALIFIÉ 1er</span>'; else if(pos===1)q='<span class="qual q2">QUALIFIÉ 2e</span>'; else if(pos===2)q='<span class="qual q3">3e</span>';
+      h+='<div class="team-row">'+
+        '<div class="pos p'+(pos+1)+'">'+(pos+1)+'</div>'+
+        '<span class="flag">'+t.f+'</span>'+
+        '<span class="tname">'+t.n+'</span>'+q+
+        '<div class="arrows">'+
+          '<button onclick="moveTeam(\''+g+'\','+pos+',-1)" '+(pos===0?'disabled':'')+'>▲</button>'+
+          '<button onclick="moveTeam(\''+g+'\','+pos+',1)" '+(pos===3?'disabled':'')+'>▼</button>'+
+        '</div></div>';
+    });
+    c.innerHTML=h; grid.appendChild(c);
+  });
+  renderThirds();
+}
+function shade(hex){return hex;} // keep simple gradient (same color)
+function moveTeam(g,pos,dir){
+  const arr=state.ranking[g]; const np=pos+dir; if(np<0||np>3)return;
+  [arr[pos],arr[np]]=[arr[np],arr[pos]];
+  save(); renderGroups();
+}
+function resetRanking(){GORDER.forEach(g=>state.ranking[g]=[0,1,2,3]);save();renderGroups();}
+function renderThirds(){
+  const grid=document.getElementById("thirdsGrid"); grid.innerHTML="";
+  GORDER.forEach(g=>{
+    const t=third(g); const on=state.thirds.includes(g);
+    const d=document.createElement("label"); d.className="tcheck"+(on?" on":"");
+    d.innerHTML='<input type="checkbox" '+(on?"checked":"")+' onchange="toggleThird(\''+g+'\')"><span class="flag">'+t.f+'</span> '+t.n+' <span class="mini">(Gr. '+g+')</span>';
+    grid.appendChild(d);
+  });
+  const c=document.getElementById("thirdCounter"); c.textContent=state.thirds.length+"/8";
+  c.className="counter"+(state.thirds.length===8?" ok":"");
+}
+function toggleThird(g){
+  const i=state.thirds.indexOf(g);
+  if(i>=0)state.thirds.splice(i,1);
+  else{ if(state.thirds.length>=8){alert("Tu as déjà choisi 8 troisièmes. Décoche-en un d'abord.");renderThirds();return;} state.thirds.push(g);}
+  save(); renderThirds();
+}
+
+// ---------- KNOCKOUT PAGE ----------
+function renderKnockout(){
+  const note=document.getElementById("koNote");
+  const t3map=thirdForWinnerMap();
+  if(state.thirds.length!==8){
+    note.innerHTML='<div class="note">⚠️ Sélectionne <b>exactement 8 troisièmes</b> sur la page « Phase de groupes » pour compléter les 16ᵉ de finale (actuellement '+state.thirds.length+'/8). Les autres matchs restent affichés.</div>';
+  } else { note.innerHTML='<div class="note" style="background:#e7fbf0;border-color:#aef0cd;color:#0a6b3d">✅ 8 troisièmes qualifiés placés selon la grille officielle FIFA. Clique sur les vainqueurs pour avancer jusqu’à la finale.</div>'; }
+  const order=["32","16","QF","SF","F","3P"];
+  const cont=document.getElementById("rounds"); cont.innerHTML="";
+  order.forEach(r=>{
+    const col=document.createElement("div"); col.className="round";
+    col.innerHTML='<h4>'+ROUND_LABELS[r]+'</h4>';
+    KO.filter(m=>m.r===r).forEach(m=>{
+      const ht=slotTeam(m.h,t3map), at=slotTeam(m.a,t3map);
+      const pick=state.ko[m.no];
+      const card=document.createElement("div"); card.className="ko-match"+(r==="F"?" final-card":"");
+      function row(side,t,slot){
+        const resolved=!!t; const winCls=(pick===side)?" win":""; const tbd=resolved?"":" tbd";
+        const label=resolved?('<span class="flag">'+t.f+'</span><span>'+t.n+'</span>'):('<span>'+slotLabel(slot,t3map)+'</span>');
+        return '<div class="ko-team'+winCls+tbd+'" '+(resolved?'onclick="pickKO('+m.no+',\''+side+'\')"':'')+'>'+label+'<span class="chk">✓</span></div>';
+      }
+      card.innerHTML='<div class="ko-no">Match '+m.no+(r==="3P"?' · 3e place':'')+'</div>'+row("h",ht,m.h)+row("a",at,m.a);
+      col.appendChild(card);
+    });
+    cont.appendChild(col);
+  });
+}
+function pickKO(no,side){
+  if(state.ko[no]===side)delete state.ko[no]; else state.ko[no]=side;
+  // clear downstream picks that depend on this match (simple: clear all later matches referencing it transitively)
+  clearDownstream(no);
+  save(); renderKnockout();
+}
+function clearDownstream(no){
+  let changed=true; const affected=new Set([no]);
+  while(changed){changed=false;
+    KO.forEach(m=>{
+      const refs=[m.h.W,m.h.L,m.a.W,m.a.L].filter(x=>x);
+      if(refs.some(x=>affected.has(x))&&!affected.has(m.no)){affected.add(m.no);changed=true;}
+    });
+  }
+  affected.forEach(x=>{if(x!==no)delete state.ko[x];});
+}
+
+// ---------- BETTING PAGE ----------
+function allMatches(){
+  // returns list of {id,label,teams:[name|null,name|null],ko:bool}
+  const t3map=thirdForWinnerMap(); const list=[];
+  GORDER.forEach(g=>{
+    GROUP_PAIRS.forEach((pr,i)=>{
+      const a=TEAMS[g][pr[0]], b=TEAMS[g][pr[1]];
+      list.push({id:"G"+g+"-"+i,group:g,ko:false,label:"Groupe "+g,teams:[a,b]});
+    });
+  });
+  KO.forEach(m=>{
+    const a=slotTeam(m.h,t3map), b=slotTeam(m.a,t3map);
+    list.push({id:"K"+m.no,ko:true,label:ROUND_LABELS[m.r]+" · M"+m.no,
+      labelA:slotLabel(m.h,t3map),labelB:slotLabel(m.a,t3map),teams:[a,b]});
+  });
+  return list;
+}
+function renderBetting(){
+  const q=(document.getElementById("betSearch").value||"").toLowerCase();
+  const only=document.getElementById("onlyMine").checked;
+  const list=allMatches(); const cont=document.getElementById("betList"); cont.innerHTML="";
+  let curHead="";
+  list.forEach(m=>{
+    const bet=state.bets[m.id];
+    if(only&&!(bet&&bet.type))return;
+    const aN=m.teams[0]?m.teams[0].n:(m.labelA||""), bN=m.teams[1]?m.teams[1].n:(m.labelB||"");
+    const hay=(m.label+" "+aN+" "+bN).toLowerCase();
+    if(q&&!hay.includes(q))return;
+    if(m.label!==curHead){curHead=m.label;const h=document.createElement("div");h.className="subhead";h.textContent=m.label;cont.appendChild(h);}
+    cont.appendChild(betCard(m,bet));
+  });
+  if(!cont.children.length)cont.innerHTML='<p class="hint">Aucun match ne correspond.</p>';
+}
+function teamLabel(t,fallback){return t?(t.f+" "+t.n):(fallback||"À déterminer");}
+function betCard(m,bet){
+  bet=bet||{};
+  const div=document.createElement("div"); div.className="bet-card"+((bet&&bet.type)?" open":"");
+  const aT=m.teams[0],bT=m.teams[1];
+  const aLab=teamLabel(aT,m.labelA), bLab=teamLabel(bT,m.labelB);
+  const type=bet.type||"";
+  const tag=m.ko?'<span class="tag ko">'+m.label.split(" · ")[0]+'</span>':'<span class="tag">Poule '+m.group+'</span>';
+  const status=bet.status||"pending";
+  const statusPill=bet.type?('<span class="pill '+status+'" style="margin-left:auto">'+(status==="won"?"Gagné":status==="lost"?"Perdu":"En attente")+'</span>'):"";
+  // winner options
+  const wopts=[];
+  if(aT)wopts.push(aT.n);
+  if(!m.ko)wopts.push("Match nul");
+  if(bT)wopts.push(bT.n);
+  let head='<div class="bet-head" onclick="this.parentNode.classList.toggle(\'open\')" style="cursor:pointer">'+tag+
+     '<span>'+aLab+' <span class="mini">vs</span> '+bLab+'</span>'+statusPill+'</div>';
+  let body='<div class="bet-body">';
+  body+='<div class="field"><label>Type de pari</label><div class="types">'+
+     '<button class="'+(type==="winner"?"on":"")+'" onclick="setBet(\''+m.id+'\',\'type\',\'winner\')">Vainqueur</button>'+
+     '<button class="'+(type==="scorer"?"on":"")+'" onclick="setBet(\''+m.id+'\',\'type\',\'scorer\')">Buteur</button>'+
+     '<button class="'+(type==="both"?"on":"")+'" onclick="setBet(\''+m.id+'\',\'type\',\'both\')">Les deux</button>'+
+     '</div></div>';
+  if(type==="winner"||type==="both"){
+    let sel='<select onchange="setBet(\''+m.id+'\',\'winnerPick\',this.value)"><option value="">— Choisir —</option>';
+    wopts.forEach(o=>{sel+='<option '+(bet.winnerPick===o?"selected":"")+'>'+o+'</option>';});
+    sel+='</select>';
+    body+='<div class="field"><label>Vainqueur</label>'+sel+'</div>';
+  }
+  if(type==="scorer"||type==="both"){
+    body+='<div class="field"><label>Buteur</label><input type="text" placeholder="Nom du joueur" value="'+(bet.scorer||"").replace(/"/g,"&quot;")+'" oninput="setBet(\''+m.id+'\',\'scorer\',this.value)"></div>';
+  }
+  if(type){
+    body+='<div class="field"><label>Cote</label><input type="number" step="0.01" min="1" placeholder="ex. 2.50" value="'+(bet.cote!=null?bet.cote:"")+'" oninput="setBet(\''+m.id+'\',\'cote\',this.value)"></div>';
+    body+='<div class="field"><label>Mise (€)</label><input type="number" step="0.5" min="0" placeholder="ex. 10" value="'+(bet.mise!=null?bet.mise:"")+'" oninput="setBet(\''+m.id+'\',\'mise\',this.value)"></div>';
+    body+='<div class="field"><label>&nbsp;</label><button class="btn alt" onclick="clearBet(\''+m.id+'\')">🗑 Effacer</button></div>';
+  }
+  body+='</div>';
+  div.innerHTML=head+body;
+  return div;
+}
+function setBet(id,key,val){
+  if(!state.bets[id])state.bets[id]={status:"pending"};
+  if(key==="cote"||key==="mise")val=val===""?null:parseFloat(val);
+  state.bets[id][key]=val;
+  save();
+  // re-render only if type changed (to show/hide fields)
+  if(key==="type")renderBetting();
+}
+function clearBet(id){delete state.bets[id];save();renderBetting();}
+
+// ---------- SUMMARY PAGE ----------
+function betMatchInfo(id){
+  // rebuild label & teams for a bet id
+  if(id[0]==="G"){const g=id[1];const i=parseInt(id.split("-")[1]);const pr=GROUP_PAIRS[i];
+    return {label:"Groupe "+g,a:TEAMS[g][pr[0]],b:TEAMS[g][pr[1]],round:"Poule "+g};}
+  const no=parseInt(id.slice(1));const m=KOMAP[no];const t3map=thirdForWinnerMap();
+  return {label:ROUND_LABELS[m.r]+" M"+no,a:slotTeam(m.h,t3map),b:slotTeam(m.a,t3map),round:ROUND_LABELS[m.r],
+    la:slotLabel(m.h,t3map),lb:slotLabel(m.a,t3map)};
+}
+function renderSummary(){
+  const ids=Object.keys(state.bets).filter(id=>state.bets[id]&&state.bets[id].type);
+  const tbl=document.getElementById("summaryTable");
+  let totMise=0,totPayout=0,net=0,won=0,lost=0,pend=0;
+  let rows='<tr><th>Match</th><th>Type</th><th>Sélection</th><th>Cote</th><th>Mise</th><th>Résultat</th><th>Gain / Perte</th></tr>';
+  if(!ids.length){
+    rows+='<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:24px">Aucun pari enregistré. Va sur l’onglet « Mes paris » pour commencer.</td></tr>';
+  }
+  ids.forEach(id=>{
+    const b=state.bets[id]; const info=betMatchInfo(id);
+    const mise=b.mise||0, cote=b.cote||0;
+    const aLab=info.a?info.a.n:(info.la||"?"), bLab=info.b?info.b.n:(info.lb||"?");
+    let sel=[];
+    if(b.type==="winner"||b.type==="both")sel.push("🏅 "+(b.winnerPick||"—"));
+    if(b.type==="scorer"||b.type==="both")sel.push("⚽ "+(b.scorer||"—"));
+    const typeLabel=b.type==="winner"?"Vainqueur":b.type==="scorer"?"Buteur":"Vainqueur + Buteur";
+    let gain=0,gtxt="—",gcls="";
+    if(b.status==="won"){gain=mise*cote-mise;totPayout+=mise*cote;won++;gcls="pos";gtxt="+"+gain.toFixed(2)+" €";}
+    else if(b.status==="lost"){gain=-mise;lost++;gcls="neg";gtxt="-"+mise.toFixed(2)+" €";}
+    else{pend++;gtxt='<span class="mini">en attente</span>';}
+    totMise+=mise; net+=gain;
+    rows+='<tr>'+
+      '<td><b>'+aLab+'</b> vs <b>'+bLab+'</b><br><span class="mini">'+info.round+'</span></td>'+
+      '<td>'+typeLabel+'</td>'+
+      '<td>'+sel.join("<br>")+'</td>'+
+      '<td>'+(cote?cote.toFixed(2):"—")+'</td>'+
+      '<td>'+(mise?mise.toFixed(2)+" €":"—")+'</td>'+
+      '<td>'+statusButtons(id,b.status)+'</td>'+
+      '<td class="gain '+gcls+'">'+gtxt+'</td>'+
+    '</tr>';
+  });
+  tbl.innerHTML=rows;
+  const netCls=net>0?"pos":net<0?"neg":"";
+  document.getElementById("statsGrid").innerHTML=
+    stat((net>=0?"+":"")+net.toFixed(2)+" €","Bilan net",netCls)+
+    stat(totMise.toFixed(2)+" €","Total misé")+
+    stat(totPayout.toFixed(2)+" €","Gains bruts encaissés")+
+    stat(ids.length,"Paris placés")+
+    stat(won+" ✅ / "+lost+" ❌ / "+pend+" ⏳","Gagnés / Perdus / En attente");
+}
+function stat(v,l,cls){return '<div class="stat"><div class="v '+(cls==="pos"?"gain pos":cls==="neg"?"gain neg":"")+'">'+v+'</div><div class="l">'+l+'</div></div>';}
+function statusButtons(id,st){
+  st=st||"pending";
+  return '<div class="types">'+
+    '<button class="'+(st==="won"?"on":"")+'" style="'+(st==="won"?"background:var(--win);border-color:var(--win)":"")+'" onclick="setStatus(\''+id+'\',\'won\')">Gagné</button>'+
+    '<button class="'+(st==="lost"?"on":"")+'" style="'+(st==="lost"?"background:var(--lose);border-color:var(--lose)":"")+'" onclick="setStatus(\''+id+'\',\'lost\')">Perdu</button>'+
+    '<button class="'+(st==="pending"?"on":"")+'" onclick="setStatus(\''+id+'\',\'pending\')">⏳</button>'+
+    '</div>';
+}
+function setStatus(id,st){if(!state.bets[id])return;state.bets[id].status=st;save();renderSummary();}
+
+// ---------- init ----------
+load(); renderGroups();
+</script>
+</body>
+</html>
